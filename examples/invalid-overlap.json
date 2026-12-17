@@ -1,0 +1,13 @@
+{
+  "id": "demo-bad-overlap",
+  "mode": "fixture",
+  "series": "Tiny mysteries",
+  "premise": "Scenes s1 and s2 overlap; validation must name both.",
+  "language": "en",
+  "target_seconds": 12,
+  "scenes": [
+    {"id": "s1", "start": 0, "end": 5, "line": "How did the key get inside?", "visual": "key in jar"},
+    {"id": "s2", "start": 4, "end": 8, "line": "The lid was never opened.", "visual": "sealed lid"},
+    {"id": "s3", "start": 8, "end": 12, "line": "The jar was built around it.", "visual": "jar halves joining"}
+  ]
+}

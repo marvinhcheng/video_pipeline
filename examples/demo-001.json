@@ -1,0 +1,13 @@
+{
+  "id": "demo-001",
+  "mode": "fixture",
+  "series": "Tiny mysteries",
+  "premise": "A key turns up inside a sealed jar.",
+  "language": "en",
+  "target_seconds": 12,
+  "scenes": [
+    {"id": "s1", "start": 0, "end": 4, "line": "How did the key get inside?", "visual": "key in jar"},
+    {"id": "s2", "start": 4, "end": 8, "line": "The lid was never opened.", "visual": "sealed lid"},
+    {"id": "s3", "start": 8, "end": 12, "line": "The jar was built around it.", "visual": "jar halves joining"}
+  ]
+}

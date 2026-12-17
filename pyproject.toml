@@ -1,0 +1,25 @@
+[project]
+name = "vidpipe"
+version = "0.1.0"
+description = "Offline-first AI short-video pipeline (Crawl milestones C0-C1)"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []  # stdlib only for C1; ffmpeg/ffprobe are external binaries
+
+[project.optional-dependencies]
+dev = ["pytest>=8", "pre-commit>=3.7", "detect-secrets>=1.5"]
+
+[project.scripts]
+vidpipe = "vidpipe.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/vidpipe"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+markers = ["ffmpeg: needs ffmpeg/ffprobe on PATH (skipped otherwise)"]

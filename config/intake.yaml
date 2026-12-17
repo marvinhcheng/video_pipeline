@@ -1,0 +1,21 @@
+# Owner intake (spec section 3). Fill only what the next gate needs.
+# A blank answer grants NO spending or posting authority.
+# NOTE: this repo is currently PUBLIC. Anything written here is public.
+project_location: github.com/marvinhcheng/video_pipeline
+audience_and_region: null
+series_promise: null
+language_and_tone: null
+topics_to_avoid: []
+example_topic_and_sources: []
+first_destination_and_account_alias: null
+revenue_hypothesis: null
+assets_and_rights: []
+allowed_generation_methods: []
+currency: USD
+max_paid_cost_per_draft: 0
+max_paid_cost_per_month: 0
+max_paid_retries: 0
+weekly_operator_minutes: null
+pilot_review_date: null
+public_upload_by: owner
+automated_publication_allowed: false
