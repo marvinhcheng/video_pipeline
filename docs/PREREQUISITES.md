@@ -3,11 +3,12 @@
 Last updated 2026-12-17. Ordered by the milestone each item blocks.
 Spec references are to `docs/AI-Video-Pipeline-Master.md`.
 
-**Provider-neutral on purpose.** The owner wants infra and provider decisions
-(D03-D12) made before acting on any prerequisite. Items marked
-**[pending decision]** depend on that work and should not be started until the
-matching decision record is accepted. Cost figures are rough planning ranges
-as of late 2026, to be re-verified when the decision is made.
+**Aligned with `docs/decisions/INFRA-OPTIONS.md`.** Recommended stack: YouTube
+Shorts first, Claude for scripts, ElevenLabs for voice, fal.ai for images and
+hero clips, ffmpeg rendering, SQLite plus files. Items marked
+**[awaiting sign-off]** use those picks but should not be started until you
+confirm the four owner calls in that document. Paid budget stays **$0** until
+you set a cap. Prices are list rates checked Dec 2026; recheck before billing.
 
 ## Summary: what only the owner can do, in order
 
@@ -15,15 +16,15 @@ as of late 2026, to be re-verified when the decision is made.
 |---|---|---|---|---|
 | 1 | Decide whether this repo stays public | Now (privacy) | 2 min | $0 |
 | 2 | Watch the C1 fixture preview and accept or reject C1 | C1 sign-off | 10 min | $0 |
-| 3 | Review and accept the infra/provider decisions (D03-D05 first) | Everything paid | 30-60 min | $0 |
+| 3 | Confirm the 4 owner calls in INFRA-OPTIONS: platform (YouTube Shorts), visual tier (stills + 1-2 clips), voice (stock ElevenLabs), monthly cap (~$50 suggested) | Everything paid | 20-30 min | $0 |
 | 4 | Write the creative brief and rejection rubric | C2 | 60-90 min | $0 |
-| 5 | Choose first platform and revenue path (D03) | C2 format, C3 | 20 min | $0 |
+| 5 | Choose audience and revenue path (D03; platform covered in #3) | C2 format, C3 | 20 min | $0 |
 | 6 | Set money and time limits | C2 live generation | 15 min | $0 |
-| 7 | Create provider accounts, billing caps, scoped API keys **[pending decision]** | C2 live generation | 20-30 min each | ~$5-50/month during pilot |
-| 8 | Create and secure the channel account **[pending decision]** | C3 | 45-60 min | $0 |
+| 7 | Anthropic Console (workspace spend limit), ElevenLabs paid plan, fal.ai prepaid credit; one scoped key each; optional 1Password vault **[awaiting sign-off]** | C2 live generation | 20-30 min each | ~$50/month cap covers C2-C4 |
+| 8 | Create and secure the YouTube channel (MFA, recovery, Studio analytics) **[awaiting sign-off]** | C3 | 45-60 min | $0 |
 | 9 | Review each release, upload manually, record the URL | C3, every post | ~10-15 min/post | $0 |
 | 10 | Enter 24 h and 7 day metric snapshots and any revenue | C4 | ~5 min/post/snapshot | $0 |
-| 11 | Start platform API access and audits early if you want W2 **[long lead]** | W2 | 1-2 h, then days to weeks of waiting | $0 |
+| 11 | Google Cloud project, OAuth consent screen, YouTube API compliance audit request, if you want automated upload at W2 **[long lead]** | W2 | 1-2 h, then days to weeks of waiting | $0 |
 | 12 | Monetization enrollment, tax and payout setup (when eligible) | Collecting revenue | 30-60 min | $0 |
 
 Everything else is agent work and is listed per milestone below.
@@ -68,10 +69,10 @@ Everything else is agent work and is listed per milestone below.
 | **Music and sound policy**: none, a royalty-free library you license, or generated | 10 min | $0-15/month if licensed | Rights recorded per asset |
 | **Assets you own** (logos, photos, footage) and their rights, if any | 15 min | $0 | Listed under `assets_and_rights` |
 
-### Owner, before the first paid generation **[pending decision D04]**
+### Owner, before the first paid generation **[awaiting sign-off, D04]**
 
-For each provider the decision selects (typically one LLM for ideas and
-scripts, one text-to-speech, one image or video generator):
+For each recommended provider (Anthropic Console for Claude, ElevenLabs paid
+plan, since its free tier is non-commercial, and fal.ai with prepaid credit):
 
 1. Create the account under an address you control. Turn on MFA.
 2. Read the commercial-use and output-rights terms; note anything about
@@ -80,21 +81,23 @@ scripts, one text-to-speech, one image or video generator):
 4. Create a key scoped to the minimum (one project, no admin rights).
 5. Store it as an environment secret, never in chat or the repo: locally in
    `.env` (gitignored), and for cloud agent sessions in the environment's
-   secret settings. The agent reads it by variable name only.
+   secret settings. Recommended: a 1Password vault injected with `op run`, so
+   the repo only holds `op://` references. The agent reads keys by name only.
 6. Let the agent run one tiny authorized test and confirm usage shows up.
 
-Rough cost per 30-45 second short, to be verified at D04:
+Expected usage cost per 60-second short (INFRA-OPTIONS, Dec 2026 list prices):
 
-| Step | Free/local option | Hosted range |
+| Step | Recommended | Approx. cost |
 |---|---|---|
-| Ideas and script (LLM) | Owner pastes a response (tests downstream only) | cents per draft |
-| Narration (TTS) | macOS `say` / open-source TTS (quality varies) | ~$0.01-0.30 per draft |
-| Still images, animated in ffmpeg | Owner-supplied or stock you license | ~$0.02-0.15 per image, ~$0.20-1.50 per draft |
-| Generated video clips | n/a | roughly $0.05-0.50+ per second of output, so ~$2-20 per draft, more with retries |
+| Ideas and script | Claude Opus 5.5 | ~$0.12 per draft |
+| Narration with timings | ElevenLabs | ~$0.05-0.10 per short, plus paid plan |
+| Stills (about 8) | Nano Banana 2.1 via fal.ai | ~$0.10-0.30 |
+| Hero clips (1-2 x 5 s) | Kling 3.0 via fal.ai | ~$0.85 |
+| Music | Royalty-free library you license once | $0 per short |
+| **Total** | stills + 1-2 clips | **~$0.50-2 per short**; fully generated video ~$5-9 |
 
-The spec's three-draft C2 exit likely fits in **$5-60 total** depending on
-whether video clips are generated or stills are animated. The agent will give
-a per-draft estimate before every paid call and stop at your cap.
+A cap of about $50/month (partly the ElevenLabs plan) covers C2 through C4.
+The agent estimates every paid call first and refuses anything over your cap.
 
 ### Agent
 
@@ -109,15 +112,15 @@ a per-draft estimate before every paid call and stop at your cap.
 | T03 | Budget boundary test ($0.80 committed of $1: $0.21 fails, $0.20 succeeds once) | Before any paid call |
 | T04 | Targeted edit reuses unrelated assets, keeps all costs | C2.4 |
 | D05 memo | Storage for assets, revisions, approvals and spend (recommend files + SQLite) | C2.4 |
-| D03/D04 memos | Options, costs, rights and a disproving test, for owner decision | In progress in a separate thread |
+| Adapters | `ScriptWriter`, `VoiceProvider`, `ImageProvider`, `VideoProvider`, `Renderer`, `BudgetGate`, each with a local fake | INFRA-OPTIONS |
 
 ## Before C3: release and reconcile
 
-### Owner **[pending decision D03]**
+### Owner **[awaiting sign-off, D03: YouTube Shorts]**
 
 | Item | Time | Cost |
 |---|---|---|
-| Create or pick the channel account with a dedicated email, password manager entry, MFA, saved recovery codes | 30 min | $0 |
+| Create or pick the YouTube channel with a dedicated email, password manager entry, MFA, saved recovery codes | 30 min | $0 |
 | Channel name, handle, avatar, bio (agent drafts options, you choose) | 15 min | $0 |
 | Confirm you can upload privately and find the analytics screen | 10 min | $0 |
 | Learn the platform's AI-generated / synthetic content label and where to set it | 10 min | $0 |
